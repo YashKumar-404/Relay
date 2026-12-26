@@ -1,6 +1,10 @@
 import { build } from 'vite'
-const vars = ['DATABASE_URL', 'REDIS_URL', 'RELAY_PASSWORD']
-const configured = vars.filter((k) => process.env[k])
+const vars = [
+  process.env.DATABASE_URL || process.env.NEON_DB_DATABASE_URL,
+  process.env.REDIS_URL || process.env.REDIS_DB_REDIS_URL,
+  process.env.RELAY_PASSWORD,
+]
+const configured = vars.filter(Boolean)
 if (configured.length && configured.length !== vars.length)
   throw Error(
     'Incomplete Relay configuration. Supply DATABASE_URL, REDIS_URL and RELAY_PASSWORD together.',

@@ -14,6 +14,7 @@ function useServer(room: string, name: string, initial: string) {
       autoConnect: false,
       transports: ['websocket'],
       path: cloud ? '/api/relay/socket.io' : '/socket.io',
+      addTrailingSlash: !cloud,
       auth: {
         room,
         name,

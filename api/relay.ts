@@ -3,7 +3,9 @@ import { attach } from '../server/realtime.js'
 import { storage } from '../server/store.js'
 
 // The server is exported for Fluid compute. Local development listens in server/index.ts.
-const { DATABASE_URL, REDIS_URL, RELAY_PASSWORD } = process.env
+const { RELAY_PASSWORD } = process.env
+const DATABASE_URL = process.env.DATABASE_URL || process.env.NEON_DB_DATABASE_URL
+const REDIS_URL = process.env.REDIS_URL || process.env.REDIS_DB_REDIS_URL
 const configured = Boolean(
   DATABASE_URL && REDIS_URL && RELAY_PASSWORD && RELAY_PASSWORD.length >= 16,
 )
@@ -18,7 +20,9 @@ if (configured) {
   attach(server, { db: storage('', DATABASE_URL), redis: REDIS_URL, password: RELAY_PASSWORD })
   // Normalize either the full function URL or the already-stripped upgrade path.
   server.prependListener('upgrade', (req) => {
-    if (req.url?.startsWith('/api/relay/socket.io')) req.url = req.url.slice('/api/relay'.length)
+    const url = new URL(req.url || '/', 'http://localhost')
+    if (/^\/(api\/relay\/?)?(socket\.io\/?)?$/.test(url.pathname))
+      req.url = '/socket.io/' + url.search
   })
 } else {
   server.on('upgrade', (_, s) =>

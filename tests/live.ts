@@ -21,6 +21,7 @@ async function join(url: string, name: string) {
   const socket = io(url, {
     auth: { room: key, name, passphrase: process.env.RELAY_PASSWORD },
     path: process.env.RELAY_PASSWORD ? '/api/relay/socket.io' : '/socket.io',
+    addTrailingSlash: !process.env.RELAY_PASSWORD,
     transports: ['websocket'],
     reconnection: false,
   })

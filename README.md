@@ -1,5 +1,7 @@
 # Relay
 
+**[Open the live demo on Vercel](https://relay-demo-liart.vercel.app/)** · Requires the workspace password.
+
 A shared Kanban workspace built with React, TypeScript, Socket.IO and Yjs. Move a task, edit the same description together or leave a comment. Other people on the project see changes, named cursors and editing indicators in real time.
 
 ## Deploy to Vercel
@@ -15,6 +17,8 @@ A shared Kanban workspace built with React, TypeScript, Socket.IO and Yjs. Move 
 | `DATABASE_URL` | PostgreSQL connection string for an empty database with table creation privileges. A managed pooled URL with TLS is recommended. |
 | `REDIS_URL` | Redis connection URI supporting TCP and Pub/Sub, typically `rediss://...`. An HTTP REST endpoint will not work. |
 | `RELAY_PASSWORD` | A unique random workspace password of at least 16 characters. Everyone with this password has editing access to all projects. |
+
+Relay also accepts the Marketplace names `NEON_DB_DATABASE_URL` and `REDIS_DB_REDIS_URL` when the corresponding standard variables are unset.
 
 You can connect a PostgreSQL and Redis provider through the Vercel Marketplace or use existing services. Check provider quotas and prices before creating resources. Use separate services and credentials for Preview or leave all three unset there. Local board files and browser demo data are never migrated automatically. Cloud data starts with the sample boards.
 
